@@ -1,6 +1,6 @@
 
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { homePageContent, productPageContent, pricingPageContent, contactPageContent } from './content/siteContent';
 
@@ -15,7 +15,7 @@ const RouteFallback = () => (
 
 const App = () => {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <Suspense fallback={<RouteFallback />}>
         <Routes>
           <Route path="/" element={<Layout pageContent={homePageContent}><HomePage /></Layout>} />
@@ -25,7 +25,7 @@ const App = () => {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
-    </BrowserRouter>
+    </HashRouter>
   );
 };
 
